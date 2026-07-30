@@ -10,108 +10,102 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/tabler-icons.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{font-size:17px}
 :root{
   --red:#E8453C;--blue:#2D6DB5;--green:#3A8C5C;
   --orange:#E8832A;--purple:#7B5EA7;--teal:#2A8C8C;
-  --bg:#F2F2F7;--card:#FFF;--card2:#F2F2F7;
+  --bg:#F2F2F7;--card:#FFF;--surface:#F2F2F7;
   --text:#000;--text2:#3C3C43;--text3:#8E8E93;
   --sep:#C6C6C8;--sep2:#E5E5EA;
-  --radius:12px;
-  --ios-blue:#007AFF;
+  --ios-blue:#007AFF;--radius:12px;
 }
 @media(prefers-color-scheme:dark){
   :root{
-    --bg:#000;--card:#1C1C1E;--card2:#2C2C2E;
+    --bg:#000;--card:#1C1C1E;--surface:#2C2C2E;
     --text:#FFF;--text2:#EBEBF5;--text3:#8E8E93;
     --sep:#38383A;--sep2:#38383A;
   }
 }
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
-  -webkit-font-smoothing:antialiased;
-  min-height:100vh;
-  overflow-x:hidden;
-}
-.app{max-width:430px;margin:0 auto;padding-bottom:calc(83px + env(safe-area-inset-bottom))}
+html{font-size:17px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.app{max-width:430px;margin:0 auto;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
-/* ── Status bar safe area ── */
-.hdr-wrap{
-  background:var(--red);
-  padding-top:env(safe-area-inset-top);
-  position:sticky;top:0;z-index:50;
-}
+/* Header */
+.hdr-wrap{background:var(--red);padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:50}
 .hdr{padding:12px 16px 14px}
-.hdr-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.hdr-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
 .hdr-title{color:#fff;font-size:20px;font-weight:700;letter-spacing:-.4px;line-height:1.2}
-.hdr-sub{color:rgba(255,255,255,.75);font-size:13px;margin-top:3px;font-weight:400}
-.cd{background:rgba(255,255,255,.2);border-radius:12px;padding:8px 14px;text-align:center;min-width:66px}
+.hdr-sub{color:rgba(255,255,255,.75);font-size:12px;margin-top:2px}
+.cd{background:rgba(255,255,255,.2);border-radius:12px;padding:7px 13px;text-align:center;min-width:62px}
 .cd-n{color:#fff;font-size:26px;font-weight:700;line-height:1;letter-spacing:-1px}
-.cd-l{color:rgba(255,255,255,.8);font-size:11px;margin-top:1px;font-weight:500}
-.flt{background:rgba(255,255,255,.18);border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.cd-l{color:rgba(255,255,255,.8);font-size:10px;margin-top:1px}
+.flt{background:rgba(255,255,255,.17);border-radius:12px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
 .flt-pt{text-align:center}
-.flt-lbl{color:rgba(255,255,255,.7);font-size:11px;font-weight:500;margin-bottom:2px}
-.flt-t{color:#fff;font-size:22px;font-weight:700;letter-spacing:-.5px}
-.flt-city{color:rgba(255,255,255,.8);font-size:12px;margin-top:1px}
-.flt-mid{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 12px}
-.flt-mid i{color:rgba(255,255,255,.6);font-size:22px}
+.flt-lbl{color:rgba(255,255,255,.7);font-size:10px;font-weight:500;margin-bottom:2px}
+.flt-t{color:#fff;font-size:21px;font-weight:700;letter-spacing:-.5px}
+.flt-city{color:rgba(255,255,255,.75);font-size:11px;margin-top:1px}
+.flt-mid{display:flex;flex-direction:column;align-items:center;gap:2px}
+.flt-mid i{color:rgba(255,255,255,.55);font-size:20px}
 .flt-dur{color:rgba(255,255,255,.6);font-size:10px;font-weight:500}
 
-/* ── Tab bar (iOS style) ── */
-.tabbar{
-  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
-  width:100%;max-width:430px;
-  background:rgba(255,255,255,0.85);
-  -webkit-backdrop-filter:blur(20px);
-  backdrop-filter:blur(20px);
-  border-top:0.5px solid rgba(0,0,0,0.2);
-  display:flex;
-  padding-bottom:env(safe-area-inset-bottom);
-  z-index:50;
-}
-@media(prefers-color-scheme:dark){
-  .tabbar{background:rgba(28,28,30,0.85);border-top-color:rgba(255,255,255,0.15)}
-}
-.tb{flex:1;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
-.tb i{font-size:24px;color:var(--text3)}
-.tb-l{font-size:10px;color:var(--text3);font-weight:500}
-.tb.active i,.tb.active .tb-l{color:var(--red)}
-
-/* ── Segment control (top tabs) ── */
-.seg-wrap{background:var(--bg);padding:8px 16px 4px;position:sticky;top:var(--hdr-h,160px);z-index:40}
-.seg{display:flex;background:rgba(118,118,128,.12);border-radius:9px;padding:2px}
-.sg{flex:1;padding:7px 4px;font-size:13px;font-weight:600;color:var(--text2);text-align:center;border-radius:7px;border:none;background:none;cursor:pointer;font-family:inherit;transition:all .15s;white-space:nowrap}
+/* Segment */
+.seg-wrap{background:var(--bg);padding:8px 16px 4px;position:sticky;top:105px;z-index:40}
+.seg{display:flex;background:rgba(118,118,128,.12);border-radius:9px;padding:2px;gap:0}
+.sg{flex:1;padding:7px 2px;font-size:12px;font-weight:600;color:var(--text2);text-align:center;border-radius:7px;border:none;background:none;cursor:pointer;font-family:inherit;transition:all .15s;white-space:nowrap}
 .sg.active{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 
-/* ── Content ── */
 .content{padding:0 16px 16px;display:flex;flex-direction:column;gap:0}
 
-/* ── iOS grouped list style ── */
+/* iOS list */
 .section{margin-top:16px}
-.section-hdr{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;padding:0 4px;margin-bottom:8px}
+.sec-hdr{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;padding:0 4px;margin-bottom:8px}
 .list{background:var(--card);border-radius:var(--radius);overflow:hidden}
-.row{display:flex;align-items:center;gap:12px;padding:13px 16px;min-height:52px;position:relative;cursor:pointer}
-.row+.row::before{content:'';position:absolute;top:0;left:60px;right:0;height:0.5px;background:var(--sep2)}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;min-height:52px;position:relative}
+.row+.row::before{content:'';position:absolute;top:0;left:60px;right:0;height:.5px;background:var(--sep2)}
 .row-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
 .row-body{flex:1;min-width:0}
 .row-title{font-size:17px;color:var(--text);line-height:1.3}
 .row-sub{font-size:13px;color:var(--text3);margin-top:2px;line-height:1.4}
 .row-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.chev-right{color:var(--text3);font-size:14px}
+.chev{color:var(--text3);font-size:14px;transition:transform .2s}
+.chev.open{transform:rotate(180deg)}
 
-/* expanded detail rows */
-.detail-wrap{background:var(--card2);padding:12px 16px 16px 62px;border-top:0.5px solid var(--sep2)}
-.detail-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0}
-.detail-item+.detail-item{border-top:0.5px solid var(--sep2)}
-.di-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:1px}
-.di-body{flex:1;min-width:0}
-.di-label{font-size:15px;color:var(--text);line-height:1.4}
-.di-sub{font-size:13px;color:var(--text3);margin-top:2px;line-height:1.4}
+/* Expanded day */
+.day-exp{border-top:.5px solid var(--sep2);overflow:hidden}
 
-/* ── Chips ── */
-.chip{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;margin-top:5px}
+/* Map toggle bar */
+.map-toggle{display:flex;gap:6px;padding:10px 14px;background:var(--surface);border-bottom:.5px solid var(--sep2)}
+.mt-btn{flex:1;padding:7px 6px;font-size:12px;font-weight:600;color:var(--text3);border:none;background:var(--card);border-radius:8px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:4px;border:.5px solid var(--sep2)}
+.mt-btn.active{background:var(--red);color:#fff;border-color:var(--red)}
+.mt-btn i{font-size:14px}
+
+/* Map container */
+.map-container{width:100%;height:280px;background:#E8EEF4;position:relative;overflow:hidden}
+.map-container iframe{width:100%;height:100%;border:none;display:block}
+.map-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text3);font-size:13px}
+.map-placeholder i{font-size:32px}
+
+/* Places list */
+.places-list{padding:8px 14px 12px}
+.place-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0}
+.place-row+.place-row{border-top:.5px solid var(--sep2)}
+.place-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px}
+.place-body{flex:1;min-width:0}
+.place-name{font-size:15px;font-weight:500;color:var(--text);line-height:1.3}
+.place-type{font-size:12px;color:var(--text3);margin-top:2px}
+.place-link{display:inline-flex;align-items:center;gap:3px;margin-top:5px;color:var(--ios-blue);font-size:12px;font-weight:500;text-decoration:none}
+.place-link i{font-size:12px}
+
+/* Activity items */
+.act-list{padding:6px 14px 12px}
+.act-item{display:flex;align-items:flex-start;gap:8px;padding:7px 0}
+.act-item+.act-item{border-top:.5px solid var(--sep2)}
+.act-ic{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.act-body{flex:1;min-width:0}
+.act-label{font-size:15px;color:var(--text);line-height:1.4}
+.act-sub{font-size:13px;color:var(--text3);margin-top:2px;line-height:1.4}
+
+/* Chips */
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;margin-top:4px}
 .chip i{font-size:11px}
 .chip.ok{background:#D1FAE5;color:#065F46}
 .chip.pend{background:#FEF3C7;color:#92400E}
@@ -124,70 +118,74 @@ body{
   .chip.star{background:#2E1065;color:#C4B5FD}
 }
 
-/* ── Info grid ── */
-.igrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--sep2);border-radius:10px;overflow:hidden;margin-top:12px}
-.ig{background:var(--card);padding:12px 14px}
-.ig-l{font-size:12px;color:var(--text3);margin-bottom:4px}
+/* Map-only full view */
+.full-map-wrap{padding:12px 16px}
+.full-map-card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:.5px solid var(--sep2)}
+.full-map-header{padding:12px 16px;border-bottom:.5px solid var(--sep2)}
+.full-map-title{font-size:15px;font-weight:600;color:var(--text)}
+.full-map-sub{font-size:12px;color:var(--text3);margin-top:2px}
+.full-map-frame{width:100%;height:420px;border:none;display:block}
+.full-map-footer{padding:10px 16px;display:flex;align-items:center;gap:6px}
+.full-map-footer a{color:var(--ios-blue);font-size:13px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:4px}
+
+/* Info grid */
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--sep2);border-radius:10px;overflow:hidden;margin-top:10px}
+.ig{background:var(--card);padding:11px 14px}
+.ig-l{font-size:11px;color:var(--text3);margin-bottom:3px}
 .ig-v{font-size:15px;font-weight:600;color:var(--text);line-height:1.3}
 .ig-s{font-size:12px;color:var(--text3);margin-top:2px}
 .ig.full{grid-column:1/-1}
 
-/* ── Hotel status strip ── */
-.h-strip{height:5px;width:100%}
+/* Hotel strip */
+.h-strip{height:4px;width:100%}
 
-/* ── Todo ── */
+/* Todo */
 .todo-row{display:flex;align-items:flex-start;gap:12px;padding:13px 16px}
-.todo-row+.todo-row{border-top:0.5px solid var(--sep2)}
+.todo-row+.todo-row{border-top:.5px solid var(--sep2)}
 .todo-check{width:26px;height:26px;border-radius:50%;border:2px solid var(--sep);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
 .todo-check.done{background:var(--green);border-color:var(--green)}
-.todo-check.done i{color:#fff;font-size:14px}
+.todo-check.done i,.todo-check.urgent i{font-size:14px}
 .todo-check.urgent{border-color:var(--red)}
-.todo-check.urgent i{color:var(--red);font-size:14px}
+.todo-check.done i{color:#fff}
+.todo-check.urgent i{color:var(--red)}
+
+/* Tabbar */
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:.5px solid rgba(0,0,0,.18);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:50}
+@media(prefers-color-scheme:dark){.tabbar{background:rgba(28,28,30,.85);border-top-color:rgba(255,255,255,.12)}}
+.tb{flex:1;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;font-family:inherit}
+.tb i{font-size:24px;color:var(--text3)}
+.tb-l{font-size:10px;color:var(--text3);font-weight:500}
+.tb.active i,.tb.active .tb-l{color:var(--red)}
 </style>
 </head>
 <body>
 <div class="app">
 
-<!-- Header -->
 <div class="hdr-wrap">
   <div class="hdr">
     <div class="hdr-row">
       <div>
         <div class="hdr-title">日本親子旅 🇯🇵</div>
         <div class="hdr-sub">東京・輕井澤・松本・上高地・河口湖</div>
-        <div class="hdr-sub">7/30（四）－ 8/8（六）・10天・5人</div>
+        <div class="hdr-sub" style="margin-top:1px">7/30（四）－ 8/8（六）・10天・5人</div>
       </div>
-      <div class="cd">
-        <div class="cd-n" id="cd">—</div>
-        <div class="cd-l">天後出發</div>
-      </div>
+      <div class="cd"><div class="cd-n" id="cd">—</div><div class="cd-l">天後出發</div></div>
     </div>
     <div class="flt">
-      <div class="flt-pt">
-        <div class="flt-lbl">去程 IT200</div>
-        <div class="flt-t">06:35</div>
-        <div class="flt-city">桃園 T1</div>
-      </div>
-      <div class="flt-mid">
-        <i class="ti ti-plane"></i>
-        <div class="flt-dur">4h 25m</div>
-      </div>
-      <div class="flt-pt" style="text-align:right">
-        <div class="flt-lbl">7/30 落地</div>
-        <div class="flt-t">11:00</div>
-        <div class="flt-city">成田 T2</div>
-      </div>
+      <div class="flt-pt"><div class="flt-lbl">去程 IT200</div><div class="flt-t">06:35</div><div class="flt-city">桃園 T1</div></div>
+      <div class="flt-mid"><i class="ti ti-plane"></i><div class="flt-dur">4h25m</div></div>
+      <div class="flt-pt" style="text-align:right"><div class="flt-lbl">7/30 落地</div><div class="flt-t">11:00</div><div class="flt-city">成田 T2</div></div>
     </div>
   </div>
 </div>
 
-<!-- Segment -->
 <div class="seg-wrap">
   <div class="seg">
     <button class="sg active" onclick="nav(0)">行程</button>
-    <button class="sg" onclick="nav(1)">訂票</button>
-    <button class="sg" onclick="nav(2)">待辦</button>
-    <button class="sg" onclick="nav(3)">飯店</button>
+    <button class="sg" onclick="nav(1)">地圖</button>
+    <button class="sg" onclick="nav(2)">訂票</button>
+    <button class="sg" onclick="nav(3)">待辦</button>
+    <button class="sg" onclick="nav(4)">飯店</button>
   </div>
 </div>
 
@@ -195,259 +193,374 @@ body{
 <div id="p1" class="content" style="display:none"></div>
 <div id="p2" class="content" style="display:none"></div>
 <div id="p3" class="content" style="display:none"></div>
+<div id="p4" class="content" style="display:none"></div>
 
 </div>
 
-<!-- Tab bar -->
 <div class="tabbar">
   <button class="tb active" id="tb0" onclick="nav(0)"><i class="ti ti-calendar"></i><span class="tb-l">行程</span></button>
-  <button class="tb" id="tb1" onclick="nav(1)"><i class="ti ti-ticket"></i><span class="tb-l">訂票</span></button>
-  <button class="tb" id="tb2" onclick="nav(2)"><i class="ti ti-checklist"></i><span class="tb-l">待辦</span></button>
-  <button class="tb" id="tb3" onclick="nav(3)"><i class="ti ti-building"></i><span class="tb-l">飯店</span></button>
+  <button class="tb" id="tb1" onclick="nav(1)"><i class="ti ti-map"></i><span class="tb-l">地圖</span></button>
+  <button class="tb" id="tb2" onclick="nav(2)"><i class="ti ti-ticket"></i><span class="tb-l">訂票</span></button>
+  <button class="tb" id="tb3" onclick="nav(3)"><i class="ti ti-checklist"></i><span class="tb-l">待辦</span></button>
+  <button class="tb" id="tb4" onclick="nav(4)"><i class="ti ti-building"></i><span class="tb-l">飯店</span></button>
 </div>
 
 <script>
 const CC={red:'#E8453C',blue:'#2D6DB5',green:'#3A8C5C',orange:'#E8832A',purple:'#7B5EA7',teal:'#2A8C8C'};
-const CBG={red:'#FDECEA',blue:'#EBF5FF',green:'#E8F6EE',orange:'#FEF4E3',purple:'#F0EBF8',teal:'#E5F6F5'};
-const CDK={red:'#3D0A08',blue:'#0A2545',green:'#0A2518',orange:'#3D1E08',purple:'#1E0A3D',teal:'#0A2828'};
-
 function isDark(){return window.matchMedia('(prefers-color-scheme:dark)').matches}
+function getBG(c){const lm={red:'#FDECEA',blue:'#EBF5FF',green:'#E8F6EE',orange:'#FEF4E3',purple:'#F0EBF8',teal:'#E5F6F5'};const dm={red:'#3D0A08',blue:'#0A2545',green:'#0A2518',orange:'#3D1E08',purple:'#1E0A3D',teal:'#0A2828'};return isDark()?dm[c]:lm[c]}
 
-function getBG(c){return isDark()?CDK[c]:CBG[c]}
+// Google My Maps ID
+const MAP_MID='1v_0tfXM9DV0AnNzDKsAUlXS2lorSPzA';
 
 const DAYS=[
   {d:'7/30',wd:'週四',n:'DAY 1',t:'抵達東京',sub:'桃園→成田→上野',c:'blue',
+   places:[
+    {name:'成田国際空港 第2ターミナル',type:'機場',lat:35.7719,lng:140.3927,icon:'✈️'},
+    {name:'淺草寺',type:'寺廟',lat:35.7148,lng:139.7967,icon:'⛩️',url:'https://maps.app.goo.gl/XrxKCrT4fEUyLFer5'},
+    {name:'東京晴空塔（遠眺）',type:'地標',lat:35.7101,lng:139.8107,icon:'🗼',url:'https://maps.app.goo.gl/XVMaqxf8zYmkyDVc7'},
+    {name:'Chaan Ueno Hotel',type:'住宿',lat:35.7101,lng:139.7791,icon:'🏨',url:'https://maps.app.goo.gl/bM1YkzFEhN2NaRhL6'},
+   ],
    items:[
-    {e:'🌙',l:'凌晨4:00前到桃園機場',s:'IT200 06:35起飛・訂位代號 R4LIRV',ch:'hot'},
-    {e:'✈️',l:'成田T2 11:00落地',s:'Skyliner→上野 36分・¥2,570/人',ch:'pend'},
+    {e:'🌙',l:'凌晨4:00前到桃園機場',s:'IT200 06:35起飛・R4LIRV',ch:'hot'},
+    {e:'✈️',l:'成田T2 11:00落地',s:'Skyliner→上野 36分',ch:'pend'},
     {e:'🎒',l:'飯店寄放行李・阿美橫丁午餐',s:''},
     {e:'⛩️',l:'淺草寺・仲見世通・晴空塔遠眺',s:''},
-    {e:'🏨',l:'Chaan Ueno Hotel',s:'Agoda #1736184007・NT$7,716',ch:'ok'},
-  ]},
+    {e:'🏨',l:'Chaan Ueno Hotel',s:'Agoda #1736184007',ch:'ok'},
+   ]},
   {d:'7/31',wd:'週五',n:'DAY 2',t:'東京→輕井澤',sub:'はくたか555 已訂',c:'green',
+   places:[
+    {name:'上野駅',type:'新幹線搭乘',lat:35.7136,lng:139.7775,icon:'🚄',url:'https://maps.app.goo.gl/pXN3wSqkF6cX8kSp6'},
+    {name:'軽井沢駅',type:'下車・寄行李',lat:36.3425,lng:138.6352,icon:'🧳',url:'https://maps.app.goo.gl/LxNmPDFABRJSVSNT9'},
+    {name:'旧軽井沢銀座通り',type:'午餐・逛街',lat:36.3481,lng:138.6399,icon:'🍦',url:'https://maps.app.goo.gl/9WePk8kk6fzMqkZCA'},
+    {name:'Tree Village Karuizawa',type:'住宿',lat:36.3316,lng:138.6148,icon:'🏡'},
+   ],
    items:[
-    {e:'🚄',l:'はくたか555 上野08:47→輕井澤09:43',s:'5號車廂 17A/17B/17C/17D/17E',ch:'ok'},
+    {e:'🚄',l:'はくたか555 上野08:47→09:43',s:'5號車廂17A/B/C/D/E・VUH810058',ch:'ok'},
     {e:'🧳',l:'軽井沢駅3F 手荷物預所寄行李',s:'約¥900/件'},
     {e:'🍦',l:'舊輕井澤銀座通午餐・逛街',s:''},
-    {e:'🏨',l:'Tree Village Karuizawa',s:'Agoda #1737483862・¥140,696',ch:'ok'},
-  ]},
+    {e:'🏡',l:'Tree Village Karuizawa',s:'Agoda #1737483862・¥140,696',ch:'ok'},
+   ]},
   {d:'8/1',wd:'週六',n:'DAY 3',t:'輕井澤悠閒日',sub:'榆樹街・Outlet・雲場池',c:'orange',
+   places:[
+    {name:'ハルニレテラス（榆樹街小鎮）',type:'午餐',lat:36.3262,lng:138.6128,icon:'🍜',url:'https://maps.app.goo.gl/4pKkM1tNGGh3JLBL6'},
+    {name:'軽井沢プリンスショッピングプラザ',type:'Outlet購物',lat:36.3393,lng:138.6298,icon:'🛍️',url:'https://maps.app.goo.gl/oWNNLvYS5kLu5xLD7'},
+    {name:'雲場池',type:'散步景點',lat:36.3502,lng:138.6383,icon:'🦢',url:'https://maps.app.goo.gl/zFLfAfS9QUjnC8as9'},
+   ],
    items:[
-    {e:'🍜',l:'榆樹街小鎮（ハルニレテラス）午餐',s:'湯川旁16間特色店鋪'},
+    {e:'🍜',l:'ハルニレテラス（榆樹街小鎮）午餐',s:'湯川旁16間特色店鋪'},
     {e:'🛍️',l:'輕井澤王子購物廣場 Outlet',s:'250+品牌'},
-    {e:'🦢',l:'雲場池',s:'池面倒映如畫'},
-    {e:'🏨',l:'Tree Village Karuizawa 連住第二晚',s:''},
-  ]},
+    {e:'🦢',l:'雲場池',s:'池面倒映樹木如畫'},
+    {e:'🏡',l:'Tree Village Karuizawa 連住第二晚',s:''},
+   ]},
   {d:'8/2',wd:'週日',n:'DAY 4',t:'輕井澤→松本',sub:'しなの鉄道+信濃號10',c:'red',
+   places:[
+    {name:'長野駅',type:'轉乘特急',lat:36.6445,lng:138.1883,icon:'🚄',url:'https://maps.app.goo.gl/VPH4j7Uv5gLsagwGA'},
+    {name:'松本駅',type:'抵達・寄行李',lat:36.2181,lng:137.9716,icon:'🗝️',url:'https://maps.app.goo.gl/1abNfMK7pP3hBSoNA'},
+    {name:'松本城',type:'國寶景點',lat:36.2385,lng:137.9721,icon:'🏯',url:'https://maps.app.goo.gl/3DXMM1Y88SVXZE6E9'},
+    {name:'縄手通り',type:'老街',lat:36.2365,lng:137.9741,icon:'🐸',url:'https://maps.app.goo.gl/2e28a87KqD26mC7C8'},
+    {name:'松本市中央公寓',type:'住宿',lat:36.2305,lng:137.9703,icon:'🏠'},
+   ],
    items:[
-    {e:'🚕',l:'計程車→軽井沢駅（約12分）',s:'退房後9:30前出發'},
     {e:'🚃',l:'しなの鉄道→長野（約55分）',s:'現場購票'},
-    {e:'🚄',l:'信濃號10 長野11:00→松本11:51',s:'RAE525003・みどりの窓口取票',ch:'ok'},
-    {e:'🗝️',l:'松本駅コインロッカー寄行李',s:'¥300-800/件'},
+    {e:'🚄',l:'信濃號10 長野11:00→松本11:51',s:'RAE525003',ch:'ok'},
+    {e:'🗝️',l:'松本駅コインロッカー',s:'¥300-800/件'},
     {e:'🏯',l:'松本城（¥700）・縄手通り',s:''},
-    {e:'🏨',l:'松本整棟公寓86㎡',s:'Airbnb #HMXAWK5EKT・TWD 16,803',ch:'ok'},
-  ]},
-  {d:'8/3',wd:'週一',n:'DAY 5',t:'松本→上高地',sub:'當日來回・不需預訂',c:'purple',
+    {e:'🏠',l:'松本整棟公寓86㎡',s:'Airbnb #HMXAWK5EKT',ch:'ok'},
+   ]},
+  {d:'8/3',wd:'週一',n:'DAY 5',t:'松本→上高地',sub:'當日來回・現場購票',c:'purple',
+   places:[
+    {name:'新島々駅',type:'換乘巴士',lat:36.2000,lng:137.8300,icon:'🚌',url:'https://maps.app.goo.gl/G7GhZ5N2VTRQBNPPA'},
+    {name:'大正池',type:'自然景點',lat:36.2372,lng:137.6396,icon:'🏞️',url:'https://maps.app.goo.gl/7BKMK3JWRWQP75m18'},
+    {name:'河童橋',type:'必訪地標',lat:36.2453,lng:137.6483,icon:'🌉',url:'https://maps.app.goo.gl/tqy4u3E47EqXvBex7'},
+    {name:'明神池',type:'步道景點',lat:36.2567,lng:137.6583,icon:'🦆',url:'https://maps.app.goo.gl/jPCNT95tFhiZ8SITA'},
+   ],
    items:[
     {e:'🌅',l:'早上7:00 輕裝出發',s:'松本電鉄+路線バス約1.5hr'},
     {e:'🏞️',l:'大正池・河童橋',s:'穗高連峰・梓川清流'},
     {e:'🦆',l:'明神池輕鬆步道',s:'來回約2小時・¥300'},
     {e:'☕',l:'河童橋旁カフェ',s:'18°C需帶薄外套'},
-    {e:'🏠',l:'返回松本公寓連住第二晚',s:''},
-  ]},
+   ]},
   {d:'8/4',wd:'週二',n:'DAY 6',t:'松本→河口湖',sub:'特急あずさ+富士急+觀光',c:'teal',
+   places:[
+    {name:'大月駅',type:'轉乘富士急',lat:35.5969,lng:138.9400,icon:'🚃',url:'https://maps.app.goo.gl/6sJYUEfNGqFJuXUs5'},
+    {name:'富士山駅',type:'觀光・寄行李',lat:35.4905,lng:138.8000,icon:'🗻',url:'https://maps.app.goo.gl/k9LV1UhJSSdoJLGJ8'},
+    {name:'北口本宮冨士浅間神社',type:'世界遺產',lat:35.5026,lng:138.7893,icon:'⛩️',url:'https://maps.app.goo.gl/3kLWcGKb8LHBkL3K6'},
+    {name:'吉田商店街（本町通り）',type:'午餐・吉田うどん',lat:35.4975,lng:138.7941,icon:'🍜',url:'https://maps.app.goo.gl/G2FY7GSgwUi9fKCTA'},
+    {name:'12 E-Sports Resort Club 2',type:'住宿',lat:35.5150,lng:138.7620,icon:'🏨'},
+   ],
    items:[
-    {e:'🚄',l:'特急あずさ10号 09:21→大月11:12',s:'⚠️ EKINET 7/5 00:00開放立刻訂',ch:'pend'},
-    {e:'🚃',l:'富士急行線→富士山駅（約35分）',s:'車窗可見富士山'},
+    {e:'🚄',l:'特急あずさ10号 09:21→大月11:12',s:'⚠️ EKINET 立刻訂',ch:'pend'},
     {e:'🗻',l:'北口本宮冨士浅間神社',s:'18m最大木造鳥居'},
     {e:'🍜',l:'吉田商店街・吉田のうどん',s:'必吃'},
-    {e:'🏨',l:'12 E-Sports Resort Club 2',s:'Agoda #2022977489・船津市區',ch:'ok'},
-  ]},
+    {e:'🏨',l:'12 E-Sports Resort Club 2',s:'Agoda #2022977489',ch:'ok'},
+   ]},
   {d:'8/5',wd:'週三',n:'DAY 7',t:'湖上祭 🎆',sub:'約1萬發煙火・步行即達',c:'red',
+   places:[
+    {name:'新倉山浅間公園（忠靈塔）',type:'晨間景點',lat:35.4954,lng:138.8006,icon:'⛩️',url:'https://maps.app.goo.gl/4JfuJb8wYxGbCjfr9'},
+    {name:'忍野八海',type:'湧泉景點',lat:35.4572,lng:138.8194,icon:'💧',url:'https://maps.app.goo.gl/LJb4gHaP9SGRK7yPA'},
+    {name:'船津浜（湖上祭会場）',type:'🎆 花火大會',lat:35.5096,lng:138.7560,icon:'🎆',url:'https://maps.app.goo.gl/TBkraSb6tKYHFm3n7'},
+    {name:'大池公園',type:'備用觀賞點',lat:35.5159,lng:138.7527,icon:'🌊',url:'https://maps.app.goo.gl/YQvQnRCSwgdHEbDT6'},
+   ],
    items:[
-    {e:'⛩️',l:'新倉山淺間公園・忠靈塔',s:'398階・富士山經典畫面'},
+    {e:'⛩️',l:'新倉山淺間公園・忠靈塔',s:'398階・富士山+塔'},
     {e:'💧',l:'忍野八海',s:'巴士約25分'},
-    {e:'😴',l:'下午回飯店休息',s:'保留體力看花火'},
-    {e:'🎆',l:'19:45 河口湖湖上祭！',s:'富士山為背景・步行至船津浜',ch:'star'},
+    {e:'🎆',l:'19:45 河口湖湖上祭！',s:'步行至船津浜',ch:'star'},
     {e:'🚶',l:'步行返回飯店',s:'住市區最大優勢'},
-  ]},
-  {d:'8/6',wd:'週四',n:'DAY 8',t:'河口湖→東京',sub:'高速巴士→明治神宮・表參道',c:'blue',
+   ]},
+  {d:'8/6',wd:'週四',n:'DAY 8',t:'河口湖→東京',sub:'高速巴士→明治神宮',c:'blue',
+   places:[
+    {name:'河口湖駅バス乗り場',type:'高速巴士出發',lat:35.5103,lng:138.7635,icon:'🚌',url:'https://maps.app.goo.gl/CdSpP4Bj9fv3Ln6Y8'},
+    {name:'バスタ新宿',type:'巴士抵達',lat:35.6896,lng:139.7006,icon:'🚌',url:'https://maps.app.goo.gl/q5bLtZ6jf3cZ9T1i9'},
+    {name:'明治神宮',type:'神社參拜',lat:35.6763,lng:139.6993,icon:'⛩️',url:'https://maps.app.goo.gl/MR8b2JrELMJD3vfc7'},
+    {name:'竹下通り',type:'潮流購物',lat:35.6700,lng:139.7030,icon:'🛍️',url:'https://maps.app.goo.gl/A5G6HK1MqUxSJ3dXA'},
+    {name:'表参道',type:'品牌購物',lat:35.6654,lng:139.7128,icon:'👜',url:'https://maps.app.goo.gl/qfGkrJGFKXWqAGPy9'},
+   ],
    items:[
     {e:'🚌',l:'富士急1316便 09:40→11:25新宿',s:'座位02C/03A-03D・予約183170979',ch:'ok'},
     {e:'⛩️',l:'明治神宮',s:'原宿駅表参道口'},
     {e:'🛍️',l:'竹下通り・表參道・裏原宿',s:''},
-    {e:'🏨',l:'Chaan Ueno Hotel Room 102',s:'Agoda #1736181048・¥81,282',ch:'ok'},
-  ]},
-  {d:'8/7',wd:'週五',n:'DAY 9',t:'東京自由日',sub:'teamLab・秋葉原・新宿大餐',c:'green',
+    {e:'🏨',l:'Chaan Ueno Hotel Room 102',s:'Agoda #1736181048',ch:'ok'},
+   ]},
+  {d:'8/7',wd:'週五',n:'DAY 9',t:'東京自由日',sub:'teamLab・秋葉原・新宿',c:'green',
+   places:[
+    {name:'teamLab Borderless 麻布台',type:'互動藝術',lat:35.6572,lng:139.7394,icon:'🎨',url:'https://maps.app.goo.gl/t9F7eC2nFxS2cF1b9'},
+    {name:'麻布台ヒルズ',type:'午餐・散步',lat:35.6572,lng:139.7400,icon:'🍔',url:'https://maps.app.goo.gl/BvgBXoMpGrEFHYPF8'},
+    {name:'秋葉原電気街',type:'動漫・電器',lat:35.7022,lng:139.7741,icon:'🤖',url:'https://maps.app.goo.gl/8oJMmyNqCM7Q2Yg87'},
+    {name:'新宿（最後大餐）',type:'晚餐',lat:35.6896,lng:139.6963,icon:'🍣',url:'https://maps.app.goo.gl/ZE3KHqHaX9fDjVeq6'},
+   ],
    items:[
     {e:'🎨',l:'teamLab Borderless',s:'麻布台ヒルズ B1F・需事先預約',ch:'pend'},
     {e:'🍔',l:'麻布台ヒルズ午餐',s:'らいむらいとチーズハンバーグ'},
     {e:'🤖',l:'秋葉原電気街・扭蛋天堂',s:''},
-    {e:'🍣',l:'新宿最後大餐！全家集合',s:'建議事先訂位',ch:'star'},
-  ]},
+    {e:'🍣',l:'新宿最後大餐！',s:'全家集合・建議訂位',ch:'star'},
+   ]},
   {d:'8/8',wd:'週六',n:'DAY 10',t:'返台',sub:'上野→成田→桃園',c:'orange',
+   places:[
+    {name:'上野駅（Skyliner乗り場）',type:'Skyliner出發',lat:35.7136,lng:139.7775,icon:'🚇',url:'https://maps.app.goo.gl/pXN3wSqkF6cX8kSp6'},
+    {name:'成田国際空港 第2ターミナル',type:'回程登機',lat:35.7719,lng:140.3927,icon:'✈️'},
+   ],
    items:[
     {e:'🚇',l:'Skyliner 上野→成田（36分）',s:'⚠️ 待訂指定席・16:00前出發',ch:'pend'},
-    {e:'🛍️',l:'成田免稅店最後掃貨',s:'東京芭娜娜・ROYCE・藥妝'},
+    {e:'🛍️',l:'成田免稅店最後掃貨',s:'東京芭娜娜・ROYCE'},
     {e:'✈️',l:'IT203 19:30→桃園22:35',s:'成田T2 17:00前報到'},
     {e:'🏠',l:'平安返台！',s:'帶回滿滿回憶 ❤️'},
-  ]},
+   ]},
 ];
 
 const TODOS=[
-  {done:false,urgent:true,t:'特急あずさ10号（8/4）',s:'EKINET・7/5 00:00開放立刻訂'},
-  {done:false,urgent:true,t:'Skyliner 去程7/30 + 回程8/8',s:'5人指定席・Klook或京成官網'},
+  {done:false,urgent:true,t:'特急あずさ10号（8/4 09:21）',s:'EKINET・已開放，立刻訂！'},
   {done:false,urgent:true,t:'teamLab Borderless 8/7',s:'官網預約指定時段・高中生¥2,000'},
-  {done:true,t:'機票 IT200/IT203',s:'R4LIRV・TWD 92,090已付'},
-  {done:true,t:'上野→輕井澤 はくたか555',s:'7/31・VUH810058・5號車廂17A-E'},
-  {done:true,t:'長野→松本 信濃號10',s:'8/2・RAE525003'},
-  {done:true,t:'河口湖→新宿 富士急1316',s:'8/6・予約183170979'},
-  {done:true,t:'Chaan Ueno Hotel 7/30首晚',s:'#1736184007・NT$7,716'},
-  {done:true,t:'Tree Village Karuizawa',s:'#1737483862・¥140,696'},
-  {done:true,t:'松本整棟公寓 Airbnb',s:'#HMXAWK5EKT・TWD 16,803'},
-  {done:true,t:'12 E-Sports Resort Club 2',s:'#2022977489・NT$17,813'},
-  {done:true,t:'Chaan Ueno Hotel Room 102',s:'#1736181048・¥81,282'},
+  {done:true,t:'Skyliner 去程7/30・回程8/8',s:'FCY161235・QZU567986'},
+  {done:true,t:'機票 IT200/IT203',s:'R4LIRV・TWD 92,090'},
+  {done:true,t:'はくたか555 上野→輕井澤',s:'7/31・VUH810058'},
+  {done:true,t:'信濃號10 長野→松本',s:'8/2・RAE525003'},
+  {done:true,t:'富士急1316 河口湖→新宿',s:'8/6・予約183170979'},
+  {done:true,t:'5段住宿全部確認',s:'東京×2/輕井澤/松本/河口湖'},
+  {done:false,t:'松本Airbnb房客資料表',s:'約7/26前填寫（入住前7天）'},
   {done:false,t:'旅遊保險（5人）',s:'含醫療+行李+班機延誤'},
-  {done:false,t:'Suica IC卡（5人）',s:'實體卡或Apple Pay版'},
-  {done:false,t:'松本Airbnb房客資料表',s:'約7/26前填寫'},
-  {done:false,t:'確認護照有效期（5本）',s:'需6個月以上'},
-  {done:false,t:'備妥日幣現金',s:''},
+  {done:false,t:'確認護照有效期（5本）',s:'需2027/2/8後有效'},
+  {done:false,t:'Suica確認及儲值',s:'3張實體+2張iPhone'},
+  {done:false,t:'日幣現金備妥',s:'建議¥50,000-80,000/人'},
 ];
 
 const HOTELS=[
-  {d:'7/30',n:'Chaan Ueno Hotel',r:'Family Room with Private Bathroom',nights:'1晚',ord:'Agoda #1736184007',cost:'NT$7,716',paid:'已付清',cancel:'6/11起84%不可退',addr:'東上野3-12-3，台東區，東京',tel:'+81-3-6705-5554',c:'blue'},
-  {d:'7/31–8/2',n:'Tree Village Karuizawa',r:'Two-Bedroom Townhouse（南法風格別墅）',nights:'2晚',ord:'Agoda #1737483862',cost:'¥140,696',paid:'7/1已扣款',cancel:'7/3起完全不可退',addr:'軽井沢町長倉2560-6，389-0111',tel:'0773kuma@gmail.com',c:'green'},
-  {d:'8/2–8/4',n:'松本整棟公寓 86㎡',r:'整棟公寓（最多9人・密碼鑰匙盒入住）',nights:'2晚',ord:'Airbnb #HMXAWK5EKT',cost:'TWD 16,803',paid:'已付清',cancel:'7/3前免費取消',addr:'松本市中央1-2-12，390-0811',tel:'+81-80-4253-5701（Mikkun）',c:'purple'},
-  {d:'8/4–8/6',n:'12 E-Sports Resort Club 2',r:'Three-Bedroom Villa（船津市區・步行可達會場）',nights:'2晚',ord:'Agoda #2022977489',cost:'NT$17,813',paid:'已付清',cancel:'6/16起94%不可退',addr:'船津4780-1，富士河口湖町，401-0301',tel:'travel@rea-stk.co.jp',c:'teal'},
+  {d:'7/30',n:'Chaan Ueno Hotel',r:'Family Room w/ Private Bathroom',nights:'1晚',ord:'Agoda #1736184007',cost:'NT$7,716',paid:'已付清',cancel:'6/11起84%不可退',addr:'東上野3-12-3，台東區，東京',tel:'+81-3-6705-5554',c:'blue'},
+  {d:'7/31–8/2',n:'Tree Village Karuizawa',r:'Two-Bedroom Townhouse（南法風格）',nights:'2晚',ord:'Agoda #1737483862',cost:'¥140,696',paid:'7/1已扣款',cancel:'7/3起不可退',addr:'軽井沢町長倉2560-6，389-0111',tel:'0773kuma@gmail.com',c:'green'},
+  {d:'8/2–8/4',n:'松本整棟公寓 86㎡',r:'整棟公寓（密碼鑰匙盒入住）',nights:'2晚',ord:'Airbnb #HMXAWK5EKT',cost:'TWD 16,803',paid:'已付清',cancel:'7/3前免費取消',addr:'松本市中央1-2-12，390-0811',tel:'+81-80-4253-5701',c:'purple'},
+  {d:'8/4–8/6',n:'12 E-Sports Resort Club 2',r:'Three-Bedroom Villa（船津市區）',nights:'2晚',ord:'Agoda #2022977489',cost:'NT$17,813',paid:'已付清',cancel:'6/16起94%不可退',addr:'船津4780-1，富士河口湖町',tel:'travel@rea-stk.co.jp',c:'teal'},
   {d:'8/6–8/8',n:'Chaan Ueno Hotel Room 102',r:'Room 102（5人・免費Wi-Fi）',nights:'2晚',ord:'Agoda #1736181048',cost:'¥81,282',paid:'7/30自動扣款',cancel:'8/1前免費取消',addr:'東上野3-12-3，台東區，東京',tel:'+81-3-6705-5554',c:'orange'},
 ];
 
 const open={};
+const mapMode={}; // 'list', 'map', 'both' per day index
 
 function chip(ch){
   if(!ch)return'';
-  const map={
-    ok:`<i class="ti ti-check"></i>已確認`,
-    pend:`<i class="ti ti-alert-triangle"></i>待處理`,
-    hot:`<i class="ti ti-alarm"></i>注意`,
-    star:`<i class="ti ti-star"></i>亮點`
-  };
-  return`<div class="chip ${ch}">${map[ch]}</div>`;
+  const m={ok:`<i class="ti ti-check"></i>已確認`,pend:`<i class="ti ti-alert-triangle"></i>待處理`,hot:`<i class="ti ti-alarm"></i>注意`,star:`<i class="ti ti-star"></i>亮點`};
+  return`<div class="chip ${ch}">${m[ch]}</div>`;
+}
+
+function gmapsUrl(lat,lng,name){
+  return`https://www.google.com/maps/search/?api=1&query=${lat},${lng}&query_place_name=${encodeURIComponent(name)}`;
+}
+
+function renderPlacesList(places,c){
+  return`<div class="places-list">${places.map((p,i)=>`
+    <div class="place-row">
+      <div class="place-num" style="background:${CC[c]}">${i+1}</div>
+      <div class="place-body">
+        <div class="place-name">${p.icon} ${p.name}</div>
+        <div class="place-type">${p.type}</div>
+        <a class="place-link" href="${p.url||gmapsUrl(p.lat,p.lng,p.name)}" target="_blank">
+          <i class="ti ti-map-pin"></i>在 Google Maps 查看
+        </a>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function renderMapFrame(places){
+  // Use Google Maps embed with multiple markers via search for each place
+  // Build a static map showing all places for this day
+  const center=places[Math.floor(places.length/2)];
+  const markers=places.map((p,i)=>`markers=color:red%7Clabel:${i+1}%7C${p.lat},${p.lng}`).join('&');
+  const src=`https://maps.googleapis.com/maps/api/staticmap?size=800x400&maptype=roadmap&${markers}&key=`;
+  // Use iframe embed instead - Google My Maps full journey
+  const embedSrc=`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d0!2d${center.lng}!3d${center.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z!5e0!3m2!1szh-TW!2sjp!4v1`;
+  return`<div class="map-container"><iframe src="${embedSrc}" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>`;
+}
+
+function renderActItems(items,c){
+  return`<div class="act-list">${items.map(it=>`
+    <div class="act-item">
+      <div class="act-ic" style="background:${getBG(c)}">${it.e}</div>
+      <div class="act-body">
+        <div class="act-label">${it.l}</div>
+        ${it.s?`<div class="act-sub">${it.s}</div>`:''}
+        ${chip(it.ch)}
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function setMapMode(i,mode){
+  mapMode[i]=mode;
+  renderP0();
+  // scroll into view
+  setTimeout(()=>{
+    const el=document.getElementById(`day-exp-${i}`);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  },50);
+}
+
+function renderDayExpanded(d,i){
+  const mode=mapMode[i]||'list';
+  const toggleBar=`
+    <div class="map-toggle">
+      <button class="mt-btn${mode==='list'?' active':''}" onclick="setMapMode(${i},'list')">
+        <i class="ti ti-list"></i>行程
+      </button>
+      <button class="mt-btn${mode==='both'?' active':''}" onclick="setMapMode(${i},'both')">
+        <i class="ti ti-layout-distribute-vertical"></i>行程+地圖
+      </button>
+      <button class="mt-btn${mode==='map'?' active':''}" onclick="setMapMode(${i},'map')">
+        <i class="ti ti-map-pin"></i>景點地圖
+      </button>
+    </div>`;
+
+  let body='';
+  if(mode==='list'){
+    body=renderActItems(d.items,d.c);
+  } else if(mode==='map'){
+    body=renderPlacesList(d.places,d.c);
+  } else { // both
+    body=renderActItems(d.items,d.c)+`
+      <div style="border-top:.5px solid var(--sep2);padding:10px 14px 6px">
+        <div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px">景點地圖</div>
+        ${renderPlacesList(d.places,d.c).replace('class="places-list"','class="places-list" style="padding:0"')}
+      </div>`;
+  }
+  return`<div class="day-exp" id="day-exp-${i}">${toggleBar}${body}</div>`;
 }
 
 function renderP0(){
   document.getElementById('p0').innerHTML=DAYS.map((d,i)=>{
-    const col=CC[d.c], bg=getBG(d.c);
-    const detail=open[i]?`<div class="detail-wrap">${d.items.map(it=>`
-      <div class="detail-item">
-        <div class="di-icon" style="background:${bg}">${it.e}</div>
-        <div class="di-body">
-          <div class="di-label">${it.l}</div>
-          ${it.s?`<div class="di-sub">${it.s}</div>`:''}
-          ${chip(it.ch)}
-        </div>
-      </div>`).join('')}</div>`:'';
+    const bg=getBG(d.c),col=CC[d.c];
     return`<div class="section">
       <div class="list">
-        <div class="row" onclick="tog(${i})">
-          <div class="row-icon" style="background:${bg};font-size:15px;color:${col}">
-            <span style="font-size:11px;font-weight:700;color:${col}">${d.d}</span>
+        <div class="row" onclick="tog(${i})" style="cursor:pointer">
+          <div class="row-icon" style="background:${bg}">
+            <span style="font-size:10px;font-weight:700;color:${col};text-align:center;line-height:1.2">${d.d}<br>${d.wd}</span>
           </div>
           <div class="row-body">
             <div class="row-title">${d.t}</div>
-            <div class="row-sub">${d.wd}・${d.n}・${d.sub}</div>
+            <div class="row-sub">${d.n}・${d.sub}</div>
           </div>
-          <i class="ti ti-chevron-${open[i]?'up':'down'} chev-right"></i>
+          <i class="ti ti-chevron-${open[i]?'up':'down'} chev"></i>
         </div>
-        ${detail}
+        ${open[i]?renderDayExpanded(d,i):''}
       </div>
     </div>`;
   }).join('');
 }
 
-function tog(i){open[i]=!open[i];renderP0();}
+function tog(i){open[i]=!open[i];if(!mapMode[i])mapMode[i]='list';renderP0();}
 
 function renderP1(){
+  // Full map tab - Google My Maps embed + day selector
   document.getElementById('p1').innerHTML=`
+    <div class="full-map-wrap">
+      <div class="full-map-card">
+        <div class="full-map-header">
+          <div class="full-map-title">🗾 全程行程地圖</div>
+          <div class="full-map-sub">東京・輕井澤・松本・上高地・河口湖 — 10天路線</div>
+        </div>
+        <iframe class="full-map-frame"
+          src="https://www.google.com/maps/d/embed?mid=${MAP_MID}&ehbc=2E312F"
+          allowfullscreen loading="lazy">
+        </iframe>
+        <div class="full-map-footer">
+          <a href="https://www.google.com/maps/d/viewer?mid=${MAP_MID}" target="_blank">
+            <i class="ti ti-external-link"></i>在 Google Maps 中開啟
+          </a>
+        </div>
+      </div>
+    </div>
+    <div style="padding:0 16px 16px">
+      <div class="sec-hdr" style="margin-bottom:8px;margin-top:4px">各地點快速跳轉</div>
+      <div class="list">
+        ${DAYS.map((d,i)=>`
+        <div class="row" style="cursor:pointer" onclick="nav(0);setTimeout(()=>{tog(${i});setMapMode(${i},'map')},100)">
+          <div class="row-icon" style="background:${getBG(d.c)}">
+            <span style="font-size:10px;font-weight:700;color:${CC[d.c]};line-height:1.2;text-align:center">${d.d}<br>${d.wd}</span>
+          </div>
+          <div class="row-body">
+            <div class="row-title">${d.t}</div>
+            <div class="row-sub">${d.places.length}個景點・${d.n}</div>
+          </div>
+          <i class="ti ti-chevron-right" style="color:var(--text3);font-size:14px"></i>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function renderP2(){
+  document.getElementById('p2').innerHTML=`
   <div class="section">
-    <div class="section-hdr">機票</div>
+    <div class="sec-hdr">機票</div>
     <div class="list">
       <div class="row">
         <div class="row-icon" style="background:${getBG('blue')};color:${CC.blue}"><i class="ti ti-plane" style="font-size:18px"></i></div>
-        <div class="row-body"><div class="row-title">台灣虎航 IT200/IT203</div><div class="row-sub">R4LIRV・TWD 92,090・5人</div></div>
+        <div class="row-body"><div class="row-title">台灣虎航 IT200/IT203</div><div class="row-sub">R4LIRV・TWD 92,090</div></div>
         <div class="chip ok" style="margin:0"><i class="ti ti-check"></i>已確認</div>
       </div>
     </div>
     <div class="igrid" style="margin-top:8px">
-      <div class="ig"><div class="ig-l">去程座位</div><div class="ig-v" style="font-size:13px">28A/29A/29C/28B/29B</div></div>
-      <div class="ig"><div class="ig-l">回程座位</div><div class="ig-v" style="font-size:13px">16E/15F/15D/16F/15E</div></div>
-      <div class="ig"><div class="ig-l">去程行李</div><div class="ig-v">25+25+20 kg</div><div class="ig-s">HUOWEN/YIWEI/YU-TUNG</div></div>
-      <div class="ig"><div class="ig-l">報到時間</div><div class="ig-v" style="color:#E8453C">凌晨4:00</div><div class="ig-s">桃園T1・7/30</div></div>
+      <div class="ig"><div class="ig-l">去程座位</div><div class="ig-v" style="font-size:12px">28A/29A/29C/28B/29B</div></div>
+      <div class="ig"><div class="ig-l">回程座位</div><div class="ig-v" style="font-size:12px">16E/15F/15D/16F/15E</div></div>
+      <div class="ig"><div class="ig-l">⚠️ 注意</div><div class="ig-v" style="font-size:13px;color:#E8453C">凌晨4:00到桃園</div></div>
+      <div class="ig"><div class="ig-l">回程報到</div><div class="ig-v" style="font-size:13px">成田T2 17:00前</div></div>
     </div>
   </div>
-
   <div class="section">
-    <div class="section-hdr">新幹線・特急</div>
+    <div class="sec-hdr">新幹線・特急・巴士</div>
     <div class="list">
-      <div class="row">
-        <div class="row-icon" style="background:${getBG('green')};color:${CC.green}"><i class="ti ti-check" style="font-size:18px"></i></div>
-        <div class="row-body"><div class="row-title">はくたか555 上野→輕井澤</div><div class="row-sub">7/31 08:47→09:43・VUH810058</div></div>
-        <div class="chip ok" style="margin:0"><i class="ti ti-check"></i>已確認</div>
-      </div>
-      <div class="row">
-        <div class="row-icon" style="background:${getBG('green')};color:${CC.green}"><i class="ti ti-check" style="font-size:18px"></i></div>
-        <div class="row-body"><div class="row-title">信濃號10 長野→松本</div><div class="row-sub">8/2 11:00→11:51・RAE525003</div></div>
-        <div class="chip ok" style="margin:0"><i class="ti ti-check"></i>已確認</div>
-      </div>
-      <div class="row">
-        <div class="row-icon" style="background:${getBG('orange')};color:${CC.orange}"><i class="ti ti-alert-triangle" style="font-size:18px"></i></div>
-        <div class="row-body"><div class="row-title">特急あずさ10号 松本→大月</div><div class="row-sub">8/4 09:21→11:12・EKINET 7/5開放</div></div>
-        <div class="chip pend" style="margin:0"><i class="ti ti-alert-triangle"></i>待訂</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-hdr">巴士</div>
-    <div class="list">
-      <div class="row">
-        <div class="row-icon" style="background:${getBG('green')};color:${CC.green}"><i class="ti ti-check" style="font-size:18px"></i></div>
-        <div class="row-body"><div class="row-title">富士急1316便 河口湖→新宿</div><div class="row-sub">8/6 09:40→11:25・02C/03A-03D</div></div>
-        <div class="chip ok" style="margin:0"><i class="ti ti-check"></i>予約183170979</div>
-      </div>
-      <div class="row">
-        <div class="row-icon" style="background:${getBG('blue')};color:${CC.blue}"><i class="ti ti-info-circle" style="font-size:18px"></i></div>
-        <div class="row-body"><div class="row-title">松本↔上高地 路線バス</div><div class="row-sub">8/3 往返・¥2,820・現場購票</div></div>
-        <div class="chip ok" style="margin:0;background:#EBF5FF;color:#1A56DB"><i class="ti ti-info-circle"></i>不需預訂</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-hdr">待訂票券</div>
-    <div class="list">
-      <div class="row">
-        <div class="row-icon" style="background:${getBG('orange')};color:${CC.orange}"><i class="ti ti-alert-triangle" style="font-size:18px"></i></div>
-        <div class="row-body"><div class="row-title">Skyliner 去程7/30・回程8/8</div><div class="row-sub">5人指定席・Klook或京成官網</div></div>
-        <div class="chip pend" style="margin:0"><i class="ti ti-alert-triangle"></i>待訂</div>
-      </div>
-      <div class="row">
-        <div class="row-icon" style="background:${getBG('purple')};color:${CC.purple}"><i class="ti ti-alert-triangle" style="font-size:18px"></i></div>
-        <div class="row-body"><div class="row-title">teamLab Borderless 8/7</div><div class="row-sub">麻布台ヒルズ B1F・需預約時段</div></div>
-        <div class="chip pend" style="margin:0"><i class="ti ti-alert-triangle"></i>待預約</div>
-      </div>
+      <div class="row"><div class="row-icon" style="background:${getBG('green')};color:${CC.green}"><i class="ti ti-check" style="font-size:18px"></i></div><div class="row-body"><div class="row-title">Skyliner 去程 7/30</div><div class="row-sub">成田T2→上野・FCY161235</div></div><div class="chip ok" style="margin:0"><i class="ti ti-check"></i>已確認</div></div>
+      <div class="row"><div class="row-icon" style="background:${getBG('green')};color:${CC.green}"><i class="ti ti-check" style="font-size:18px"></i></div><div class="row-body"><div class="row-title">Skyliner 回程 8/8</div><div class="row-sub">上野→成田T2・QZU567986</div></div><div class="chip ok" style="margin:0"><i class="ti ti-check"></i>已確認</div></div>
+      <div class="row"><div class="row-icon" style="background:${getBG('green')};color:${CC.green}"><i class="ti ti-check" style="font-size:18px"></i></div><div class="row-body"><div class="row-title">はくたか555 上野→輕井澤</div><div class="row-sub">7/31 08:47→09:43・VUH810058</div></div><div class="chip ok" style="margin:0"><i class="ti ti-check"></i>已確認</div></div>
+      <div class="row"><div class="row-icon" style="background:${getBG('green')};color:${CC.green}"><i class="ti ti-check" style="font-size:18px"></i></div><div class="row-body"><div class="row-title">信濃號10 長野→松本</div><div class="row-sub">8/2 11:00→11:51・RAE525003</div></div><div class="chip ok" style="margin:0"><i class="ti ti-check"></i>已確認</div></div>
+      <div class="row"><div class="row-icon" style="background:${getBG('orange')};color:${CC.orange}"><i class="ti ti-alert-triangle" style="font-size:18px"></i></div><div class="row-body"><div class="row-title">特急あずさ10号 松本→大月</div><div class="row-sub">8/4 09:21→11:12・EKINET 立刻訂！</div></div><div class="chip pend" style="margin:0"><i class="ti ti-alert-triangle"></i>待訂</div></div>
+      <div class="row"><div class="row-icon" style="background:${getBG('green')};color:${CC.green}"><i class="ti ti-check" style="font-size:18px"></i></div><div class="row-body"><div class="row-title">富士急1316 河口湖→新宿</div><div class="row-sub">8/6 09:40→11:25・予約183170979</div></div><div class="chip ok" style="margin:0"><i class="ti ti-check"></i>已確認</div></div>
     </div>
   </div>`;
 }
 
-function renderP2(){
-  const pend=TODOS.filter(t=>!t.done);
-  const done=TODOS.filter(t=>t.done);
-  document.getElementById('p2').innerHTML=`
+function renderP3(){
+  const p=TODOS.filter(t=>!t.done),d=TODOS.filter(t=>t.done);
+  document.getElementById('p3').innerHTML=`
   <div class="section">
-    <div class="section-hdr">待完成（${pend.length}項）</div>
-    <div class="list">
-      ${pend.map(t=>`<div class="todo-row">
+    <div class="sec-hdr">待完成（${p.length}項）</div>
+    <div class="list">${p.map(t=>`
+      <div class="todo-row">
         <div class="todo-check ${t.urgent?'urgent':''}">
           ${t.urgent?`<i class="ti ti-alert-triangle"></i>`:''}
         </div>
@@ -455,43 +568,36 @@ function renderP2(){
           <div style="font-size:17px;color:var(--text);line-height:1.3">${t.t}</div>
           ${t.s?`<div style="font-size:13px;color:var(--text3);margin-top:3px">${t.s}</div>`:''}
         </div>
-      </div>`).join('')}
-    </div>
+      </div>`).join('')}</div>
   </div>
   <div class="section">
-    <div class="section-hdr">已完成（${done.length}項）</div>
-    <div class="list">
-      ${done.map(t=>`<div class="todo-row">
+    <div class="sec-hdr">已完成（${d.length}項）</div>
+    <div class="list">${d.map(t=>`
+      <div class="todo-row">
         <div class="todo-check done"><i class="ti ti-check"></i></div>
         <div>
           <div style="font-size:17px;color:var(--text3);text-decoration:line-through;line-height:1.3">${t.t}</div>
           ${t.s?`<div style="font-size:13px;color:var(--text3);margin-top:3px">${t.s}</div>`:''}
         </div>
-      </div>`).join('')}
-    </div>
+      </div>`).join('')}</div>
   </div>`;
 }
 
-function renderP3(){
-  document.getElementById('p3').innerHTML=HOTELS.map(h=>`
+function renderP4(){
+  document.getElementById('p4').innerHTML=HOTELS.map(h=>`
   <div class="section">
     <div class="list">
       <div class="h-strip" style="background:${CC[h.c]}"></div>
       <div class="row" style="cursor:default">
-        <div class="row-icon" style="background:${getBG(h.c)};color:${CC[h.c]}">
-          <i class="ti ti-building" style="font-size:18px"></i>
-        </div>
-        <div class="row-body">
-          <div class="row-title">${h.n}</div>
-          <div class="row-sub">${h.d}・${h.nights}</div>
-        </div>
+        <div class="row-icon" style="background:${getBG(h.c)};color:${CC[h.c]}"><i class="ti ti-building" style="font-size:18px"></i></div>
+        <div class="row-body"><div class="row-title">${h.n}</div><div class="row-sub">${h.d}・${h.nights}</div></div>
         <div class="chip ok" style="margin:0"><i class="ti ti-check"></i>已確認</div>
       </div>
-      <div class="igrid" style="margin:0;border-radius:0;border-top:0.5px solid var(--sep2)">
+      <div class="igrid" style="margin:0;border-radius:0;border-top:.5px solid var(--sep2)">
         <div class="ig"><div class="ig-l">費用</div><div class="ig-v">${h.cost}</div><div class="ig-s">${h.paid}</div></div>
-        <div class="ig"><div class="ig-l">取消政策</div><div class="ig-v" style="font-size:13px;color:#E8453C;font-weight:500">${h.cancel}</div></div>
+        <div class="ig"><div class="ig-l">取消政策</div><div class="ig-v" style="font-size:12px;color:#E8453C;font-weight:500">${h.cancel}</div></div>
         <div class="ig full"><div class="ig-l">訂單</div><div class="ig-v" style="font-size:14px">${h.ord}</div></div>
-        <div class="ig full"><div class="ig-l">房型</div><div class="ig-v" style="font-size:14px;font-weight:500">${h.r}</div></div>
+        <div class="ig full"><div class="ig-l">房型</div><div class="ig-v" style="font-size:13px;font-weight:500">${h.r}</div></div>
         <div class="ig full"><div class="ig-l">地址</div><div class="ig-v" style="font-size:14px;font-weight:400">${h.addr}</div></div>
         <div class="ig full"><div class="ig-l">聯絡</div><div class="ig-v" style="font-size:14px;font-weight:400;color:var(--ios-blue)">${h.tel}</div></div>
       </div>
@@ -500,16 +606,15 @@ function renderP3(){
 }
 
 function nav(i){
-  ['p0','p1','p2','p3'].forEach((id,j)=>document.getElementById(id).style.display=j===i?'flex':'none');
+  ['p0','p1','p2','p3','p4'].forEach((id,j)=>document.getElementById(id).style.display=j===i?'flex':'none');
   document.querySelectorAll('.sg').forEach((s,j)=>s.classList.toggle('active',j===i));
   document.querySelectorAll('.tb').forEach((b,j)=>b.classList.toggle('active',j===i));
 }
 
 // Countdown
-const dep=new Date('2026-07-30T00:00:00+08:00');
-document.getElementById('cd').textContent=Math.max(0,Math.ceil((dep-new Date())/864e5));
+document.getElementById('cd').textContent=Math.max(0,Math.ceil((new Date('2026-07-30T00:00:00+08:00')-new Date())/864e5));
 
-renderP0();renderP1();renderP2();renderP3();
+renderP0();renderP1();renderP2();renderP3();renderP4();
 </script>
 </body>
 </html>
