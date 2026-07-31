@@ -215,9 +215,9 @@ const MAP_MID='1v_0tfXM9DV0AnNzDKsAUlXS2lorSPzA';
 const DAYS=[
   {d:'7/30',wd:'週四',n:'DAY 1',t:'抵達東京',sub:'成田→上野・淺草',c:'blue',
    places:[
-    {name:'淺草寺',type:'寺廟・仲見世通',e:'⛩️',lat:35.7148,lng:139.7967},
-    {name:'東京晴空塔（遠眺）',type:'地標景點',e:'🗼',lat:35.7101,lng:139.8107},
-    {name:'Chaan Ueno Hotel',type:'🏨 今晚住宿',e:'🏨',lat:35.7151,lng:139.7790},
+    {name:'淺草寺',type:'寺廟・仲見世通',e:'⛩️',q:'浅草寺 東京都台東区'},
+    {name:'東京晴空塔',type:'地標景點',e:'🗼',q:'東京スカイツリー'},
+    {name:'茶庵上野ホテル',type:'🏨 住宿',e:'🏨',q:'東京都台東区東上野3-12-3 茶庵上野ホテル'},
    ],
    items:[
     {e:'🌙',l:'凌晨4:00前到桃園機場',s:'IT200 06:35起飛・R4LIRV',ch:'hot'},
@@ -228,9 +228,9 @@ const DAYS=[
    ]},
   {d:'7/31',wd:'週五',n:'DAY 2',t:'東京→輕井澤',sub:'新幹線58分・銀座通午餐',c:'green',
    places:[
-    {name:'軽井沢駅（手荷物預所）',type:'行李寄放 3F',e:'🧳',lat:36.3426,lng:138.6352},
-    {name:'旧軽井沢銀座通り',type:'午餐・逛街・霜淇淋',e:'🍦',lat:36.3480,lng:138.6400},
-    {name:'Tree Village Karuizawa',type:'🏡 今晚住宿・南法風格別墅',e:'🏡',lat:36.3316,lng:138.6148},
+    {name:'軽井沢駅',type:'手荷物預所 3F',e:'🧳',q:'軽井沢駅'},
+    {name:'旧軽井沢銀座通り',type:'午餐・逛街',e:'🍦',q:'旧軽井沢銀座通り'},
+    {name:'Tree Village Karuizawa',type:'🏡 住宿・長倉2560-6',e:'🏡',q:'長野県北佐久郡軽井沢町長倉2560-6'},
    ],
    items:[
     {e:'🚄',l:'はくたか555 上野08:47→09:43',s:'5號車廂17A/B/C/D/E・VUH810058',ch:'ok'},
@@ -240,9 +240,9 @@ const DAYS=[
    ]},
   {d:'8/1',wd:'週六',n:'DAY 3',t:'輕井澤悠閒日',sub:'榆樹街・Outlet・雲場池',c:'orange',
    places:[
-    {name:'ハルニレテラス（榆樹街小鎮）',type:'午餐・湯川旁16間特色店鋪',e:'🍜',lat:35.3262+1,lng:138.6128+0.0005},
-    {name:'軽井沢プリンスショッピングプラザ',type:'Outlet・250+品牌',e:'🛍️',lat:36.3393,lng:138.6298},
-    {name:'雲場池',type:'湖畔散步・倒影如畫',e:'🦢',lat:36.3502,lng:138.6383},
+    {name:'ハルニレテラス',type:'午餐・榆樹街小鎮',e:'🍜',q:'ハルニレテラス 軽井沢'},
+    {name:'軽井沢プリンスショッピングプラザ',type:'Outlet・250+品牌',e:'🛍️',q:'軽井沢プリンスショッピングプラザ'},
+    {name:'雲場池',type:'湖畔散步',e:'🦢',q:'雲場池 軽井沢'},
    ],
    items:[
     {e:'🍜',l:'ハルニレテラス（榆樹街小鎮）午餐',s:'湯川旁16間特色店鋪'},
@@ -252,10 +252,10 @@ const DAYS=[
    ]},
   {d:'8/2',wd:'週日',n:'DAY 4',t:'輕井澤→松本',sub:'しなの鉄道+信濃號10',c:'red',
    places:[
-    {name:'長野駅',type:'轉乘 特急しなの',e:'🚄',lat:36.6445,lng:138.1883},
-    {name:'松本城',type:'國寶城堡・¥700',e:'🏯',lat:36.2385,lng:137.9721},
-    {name:'縄手通り',type:'青蛙主題老街',e:'🐸',lat:36.2365,lng:137.9741},
-    {name:'松本市中央公寓（Airbnb）',type:'🏠 今晚住宿・松本駅步行1分',e:'🏠',lat:36.2305,lng:137.9703},
+    {name:'長野駅',type:'轉乘 特急しなの',e:'🚄',q:'長野駅'},
+    {name:'松本城',type:'國寶城堡・¥700',e:'🏯',q:'松本城'},
+    {name:'縄手通り',type:'青蛙主題老街',e:'🐸',q:'縄手通り 松本'},
+    {name:'松本 Airbnb 公寓',type:'🏠 住宿・中央1-2-12',e:'🏠',q:'長野県松本市中央1-2-12'},
    ],
    items:[
     {e:'🚃',l:'しなの鉄道→長野（約55分）',s:'現場購票・¥760/人'},
@@ -266,9 +266,9 @@ const DAYS=[
    ]},
   {d:'8/3',wd:'週一',n:'DAY 5',t:'松本→上高地',sub:'當日來回・不需預訂',c:'purple',
    places:[
-    {name:'大正池',type:'枯木+穗高連峰倒影',e:'🏞️',lat:36.2372,lng:137.6396},
-    {name:'河童橋',type:'梓川清流・全景必拍',e:'🌉',lat:36.2453,lng:137.6483},
-    {name:'明神池',type:'輕鬆步道・¥300',e:'🦆',lat:36.2567,lng:137.6583},
+    {name:'大正池',type:'枯木+穗高連峰倒影',e:'🏞️',q:'大正池 上高地'},
+    {name:'河童橋',type:'梓川清流・必拍',e:'🌉',q:'河童橋 上高地'},
+    {name:'明神池',type:'輕鬆步道・¥300',e:'🦆',q:'明神池 上高地'},
    ],
    items:[
     {e:'🌅',l:'早上7:00 輕裝出發',s:'松本電鉄+路線バス約1.5hr'},
@@ -279,38 +279,38 @@ const DAYS=[
    ]},
   {d:'8/4',wd:'週二',n:'DAY 6',t:'松本→河口湖',sub:'あずさ+富士急+觀光',c:'teal',
    places:[
-    {name:'富士山駅（コインロッカー）',type:'行李寄放・北口バス乗り場前',e:'🗻',lat:35.4905,lng:138.8000},
-    {name:'北口本宮冨士浅間神社',type:'世界遺產・18m最大木造鳥居',e:'⛩️',lat:35.5026,lng:138.7893},
-    {name:'吉田商店街（本町通り）',type:'吉田のうどん・必吃！',e:'🍜',lat:35.4975,lng:138.7941},
-    {name:'12 E-Sports Resort Club 2',type:'🏨 今晚住宿・船津市區',e:'🏨',lat:35.5150,lng:138.7620},
+    {name:'富士山駅',type:'コインロッカー・北口',e:'🗻',q:'富士山駅'},
+    {name:'北口本宮冨士浅間神社',type:'世界遺產・大鳥居',e:'⛩️',q:'北口本宮冨士浅間神社'},
+    {name:'本町通り（吉田商店街）',type:'吉田のうどん',e:'🍜',q:'本町通り 富士吉田市'},
+    {name:'12 E-Sports Resort Club 2',type:'🏨 住宿・船津4780-1',e:'🏨',q:'山梨県南都留郡富士河口湖町船津4780-1'},
    ],
    items:[
-    {e:'🚄',l:'特急あずさ10号 09:21→大月11:12',s:'⚠️ EKINET 立刻訂！',ch:'pend'},
+    {e:'🚄',l:'特急あずさ10号 09:21→大月11:12',s:'⚠️ 尚未訂票',ch:'pend'},
     {e:'🚃',l:'富士急行線→富士山駅（35分）',s:'車窗可見富士山'},
     {e:'⛩️',l:'北口本宮冨士浅間神社',s:'世界遺產・18m最大木造鳥居'},
     {e:'🍜',l:'吉田商店街・吉田のうどん',s:'必吃'},
     {e:'🏨',l:'12 E-Sports Resort Club 2',s:'Agoda #2022977489',ch:'ok'},
    ]},
-  {d:'8/5',wd:'週三',n:'DAY 7',t:'河口湖湖上祭 🎆',sub:'1萬發煙火・步行即達！',c:'red',
+  {d:'8/5',wd:'週三',n:'DAY 7',t:'河口湖湖上祭 🎆',sub:'1萬發煙火',c:'red',
    places:[
-    {name:'新倉山浅間公園（忠靈塔）',type:'398階・富士山+塔經典畫面',e:'⛩️',lat:35.4954,lng:138.8006},
-    {name:'忍野八海',type:'8個清澈湧泉池・世界遺產',e:'💧',lat:35.4572,lng:138.8194},
-    {name:'船津浜（湖上祭会場）',type:'🎆 19:45 花火大會主會場',e:'🎆',lat:35.5096,lng:138.7560},
-    {name:'大池公園（備用觀賞點）',type:'絕佳視野・屋台林立',e:'🌊',lat:35.5159,lng:138.7527},
+    {name:'新倉山浅間公園',type:'忠靈塔・398階',e:'⛩️',q:'新倉山浅間公園'},
+    {name:'忍野八海',type:'8個湧泉池・世界遺產',e:'💧',q:'忍野八海'},
+    {name:'船津浜',type:'🎆 湖上祭主會場',e:'🎆',q:'船津浜 富士河口湖町'},
+    {name:'大池公園',type:'備用觀賞點・屋台',e:'🌊',q:'河口湖大池公園'},
    ],
    items:[
     {e:'⛩️',l:'新倉山淺間公園・忠靈塔',s:'計程車15分・評分4.7'},
     {e:'💧',l:'忍野八海',s:'巴士約25分'},
     {e:'😴',l:'下午回飯店休息',s:'保留體力看花火'},
-    {e:'🎆',l:'19:45 河口湖湖上祭！',s:'步行至船津浜・飯店絕佳位置',ch:'star'},
-    {e:'🚶',l:'步行返回飯店',s:'住市區最大優勢！12萬人無交通困擾'},
+    {e:'🎆',l:'19:45 河口湖湖上祭！',s:'步行至船津浜',ch:'star'},
+    {e:'🚶',l:'步行返回飯店',s:'住市區最大優勢'},
    ]},
-  {d:'8/6',wd:'週四',n:'DAY 8',t:'河口湖→東京',sub:'高速巴士→明治神宮・表參道',c:'blue',
+  {d:'8/6',wd:'週四',n:'DAY 8',t:'河口湖→東京',sub:'高速巴士→明治神宮',c:'blue',
    places:[
-    {name:'明治神宮',type:'都心深山・免費參拜',e:'⛩️',lat:35.6763,lng:139.6993},
-    {name:'竹下通り',type:'原宿潮流・可愛小物',e:'🛍️',lat:35.6700,lng:139.7030},
-    {name:'表参道',type:'精品品牌・Omotesando Hills',e:'👜',lat:35.6654,lng:139.7128},
-    {name:'Chaan Ueno Hotel Room 102',type:'🏨 今晚住宿・上野',e:'🏨',lat:35.7151,lng:139.7790},
+    {name:'明治神宮',type:'都心深山・免費參拜',e:'⛩️',q:'明治神宮'},
+    {name:'竹下通り',type:'原宿潮流',e:'🛍️',q:'竹下通り 原宿'},
+    {name:'表参道',type:'精品品牌街',e:'👜',q:'表参道 東京都渋谷区'},
+    {name:'茶庵上野ホテル',type:'🏨 住宿 Room 102',e:'🏨',q:'東京都台東区東上野3-12-3 茶庵上野ホテル'},
    ],
    items:[
     {e:'🚌',l:'富士急1316便 09:40→11:25新宿',s:'座位02C/03A-03D・予約183170979',ch:'ok'},
@@ -318,23 +318,23 @@ const DAYS=[
     {e:'🛍️',l:'竹下通り・表參道・裏原宿',s:''},
     {e:'🏨',l:'Chaan Ueno Hotel Room 102',s:'Agoda #1736181048',ch:'ok'},
    ]},
-  {d:'8/7',wd:'週五',n:'DAY 9',t:'東京自由日',sub:'teamLab・秋葉原・新宿大餐',c:'green',
+  {d:'8/7',wd:'週五',n:'DAY 9',t:'東京自由日',sub:'teamLab・秋葉原・新宿',c:'green',
    places:[
-    {name:'teamLab Borderless 麻布台',type:'互動藝術・須事先預約',e:'🎨',lat:35.6572,lng:139.7394},
-    {name:'麻布台ヒルズ',type:'午餐・らいむらいと',e:'🍔',lat:35.6572,lng:139.7400},
-    {name:'秋葉原電気街',type:'動漫・扭蛋天堂',e:'🤖',lat:35.7022,lng:139.7741},
-    {name:'新宿（最後大餐）',type:'全家集合・慶祝完美旅程',e:'🍣',lat:35.6896,lng:139.6963},
+    {name:'チームラボボーダレス',type:'互動藝術・須預約',e:'🎨',q:'チームラボボーダレス 麻布台ヒルズ'},
+    {name:'麻布台ヒルズ',type:'午餐・散步',e:'🍔',q:'麻布台ヒルズ'},
+    {name:'秋葉原電気街',type:'動漫・扭蛋',e:'🤖',q:'秋葉原電気街'},
+    {name:'新宿駅',type:'最後大餐',e:'🍣',q:'新宿駅'},
    ],
    items:[
     {e:'🎨',l:'teamLab Borderless',s:'麻布台ヒルズ B1F・需事先預約',ch:'pend'},
     {e:'🍔',l:'麻布台ヒルズ午餐',s:'らいむらいとチーズハンバーグ'},
     {e:'🤖',l:'秋葉原電気街・扭蛋天堂',s:'高中生自由探索'},
-    {e:'🍣',l:'新宿最後大餐！全家集合',s:'慶祝完美旅程・建議訂位',ch:'star'},
+    {e:'🍣',l:'新宿最後大餐！全家集合',s:'建議訂位',ch:'star'},
    ]},
   {d:'8/8',wd:'週六',n:'DAY 10',t:'返台',sub:'上野→成田→桃園',c:'orange',
    places:[
-    {name:'上野駅（Skyliner乗り場）',type:'Skyliner 上野→成田 36分',e:'🚇',lat:35.7136,lng:139.7775},
-    {name:'成田国際空港 T2',type:'IT203 19:30→桃園22:35',e:'✈️',lat:35.7719,lng:140.3927},
+    {name:'上野駅',type:'Skyliner 乗り場',e:'🚇',q:'上野駅'},
+    {name:'成田国際空港 第2ターミナル',type:'IT203 19:30',e:'✈️',q:'成田国際空港 第2ターミナル'},
    ],
    items:[
     {e:'🚇',l:'Skyliner 上野→成田（36分）',s:'QZU567986・16:00前出發',ch:'ok'},
@@ -378,21 +378,17 @@ function chip(ch){
   return`<div class="chip ${ch}">${m[ch]}</div>`;
 }
 
-function navUrl(lat,lng,name){
-  return`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&destination_place_name=${encodeURIComponent(name)}`;
-}
-function searchUrl(lat,lng,name){
-  return`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-}
+function navUrl(q){return`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`}
+function searchUrl(q){return`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`}
 
-function embedSrc(q){return`https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed&hl=zh-TW`}
-function embedMulti(places){const c=places[0];return`https://maps.google.com/maps?q=${c.lat},${c.lng}&z=12&output=embed&hl=zh-TW`}
+function embedSrc(q){return`https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed&hl=zh-TW`}
+function embedMulti(places){return embedSrc(places[0].q)}
 
 // ── Render place cards with mini-map ──
 function renderPlaceCards(d,i){
   const cards=d.places.map((p,pi)=>`
     <div class="pc">
-      <iframe class="pc-map" src="${embedSrc(p.lat+','+p.lng)}" loading="lazy" style="border:0"></iframe>
+      <iframe class="pc-map" src="${embedSrc(p.q)}" loading="lazy" style="border:0"></iframe>
       <div class="pc-body">
         <div class="pc-num-row">
           <div class="pc-num" style="background:${CC[d.c]}">${pi+1}</div>
@@ -401,10 +397,10 @@ function renderPlaceCards(d,i){
         </div>
         <div class="pc-type">${p.type}</div>
         <div class="pc-actions">
-          <a class="pc-btn primary" href="${navUrl(p.lat,p.lng,p.name)}" target="_blank">
+          <a class="pc-btn primary" href="${navUrl(p.q)}" target="_blank">
             <i class="ti ti-navigation"></i>導航前往
           </a>
-          <a class="pc-btn secondary" href="${searchUrl(p.lat,p.lng,p.name)}" target="_blank">
+          <a class="pc-btn secondary" href="${searchUrl(p.q)}" target="_blank">
             <i class="ti ti-map-pin"></i>查看地點
           </a>
         </div>
