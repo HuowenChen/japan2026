@@ -187,6 +187,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     <button class="sg" onclick="nav(2)">訂票</button>
     <button class="sg" onclick="nav(3)">待辦</button>
     <button class="sg" onclick="nav(4)">飯店</button>
+    <button class="sg" onclick="nav(5)">花費</button>
   </div>
 </div>
 
@@ -195,6 +196,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 <div id="p2" class="content" style="display:none"></div>
 <div id="p3" class="content" style="display:none"></div>
 <div id="p4" class="content" style="display:none"></div>
+<div id="p5" class="content" style="display:none"></div>
 </div>
 
 <div class="tabbar">
@@ -203,6 +205,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
   <button class="tb" id="tb2" onclick="nav(2)"><i class="ti ti-ticket"></i><span class="tb-l">訂票</span></button>
   <button class="tb" id="tb3" onclick="nav(3)"><i class="ti ti-checklist"></i><span class="tb-l">待辦</span></button>
   <button class="tb" id="tb4" onclick="nav(4)"><i class="ti ti-building"></i><span class="tb-l">飯店</span></button>
+  <button class="tb" id="tb5" onclick="nav(5)"><i class="ti ti-coin"></i><span class="tb-l">花費</span></button>
 </div>
 
 <script>
@@ -609,9 +612,90 @@ function renderP4(){
   </div></div>`).join('');
 }
 
+
+// ── 花費 ──
+const RATE=0.20514;
+const PREPAID=[
+ {n:'機票 IT200/IT203（5人來回）',v:92090},
+ {n:'東京 Chaan Ueno（7/30）',v:7716},
+ {n:'輕井澤 Tree Village（2晚）',v:28862,jpy:'¥140,696'},
+ {n:'松本 Airbnb（2晚）',v:16803},
+ {n:'東京 Chaan Ueno Room 102（2晚）',v:16674,jpy:'¥81,282'},
+ {n:'Skyliner 去程＋回程',v:4140},
+ {n:'はくたか555 上野→輕井澤',v:6025},
+ {n:'信濃號10 長野→松本',v:3255},
+ {n:'富士急1316 河口湖→新宿',v:2257,jpy:'¥11,000'},
+];
+const ONTRIP=[
+ {d:'7/29',n:'Agoda 河口湖訂房',v:17140},
+ {d:'7/30',n:'桃園免稅店・晴空塔・上野',v:5062},
+ {d:'7/31',n:'輕井澤 TSURUYA・計程車・JR餐飲',v:5056},
+ {d:'8/1',n:'輕井澤 Outlet・無印・餐飲',v:17648},
+ {d:'8/2',n:'松本 THIS IS B・ALPICO巴士',v:14718},
+ {d:'8/3',n:'上高地 ALPICO・松本駅商場',v:8992},
+ {d:'8/4',n:'河口湖 TAKADAYA・拉麵八代',v:3276},
+ {d:'8/5',n:'音樂之森・富士山全景纜車',v:11655},
+ {d:'8/6',n:'東京 ALPEN・京王百貨・ABC-MART',v:31043},
+ {d:'8/7',n:'UNIQLO・無印・SAMITSUTO',v:10758},
+ {d:'8/8',n:'成田機場',v:4728},
+];
+const CASH_JPY=500000, CASH_TWD=102570;
+function money(v){return 'NT$'+v.toLocaleString()}
+
+function renderP5(){
+  const pre=PREPAID.reduce((a,b)=>a+b.v,0);
+  const trip=ONTRIP.reduce((a,b)=>a+b.v,0);
+  const total=pre+trip+CASH_TWD;
+  const per=Math.round(total/5);
+  document.getElementById('p5').innerHTML=`
+  <div class="section">
+    <div class="list">
+      <div style="padding:18px 16px;text-align:center;background:var(--red)">
+        <div style="color:rgba(255,255,255,.8);font-size:12px;margin-bottom:4px">旅行總花費・5人10天</div>
+        <div style="color:#fff;font-size:34px;font-weight:700;letter-spacing:-1px">${money(total)}</div>
+        <div style="color:rgba(255,255,255,.85);font-size:13px;margin-top:4px">每人平均 ${money(per)}</div>
+      </div>
+      <div class="igrid">
+        <div class="ig"><div class="ig-l">行前已付</div><div class="ig-v">${money(pre)}</div><div class="ig-s">${Math.round(pre/total*100)}%</div></div>
+        <div class="ig"><div class="ig-l">旅途刷卡</div><div class="ig-v">${money(trip)}</div><div class="ig-s">${Math.round(trip/total*100)}%</div></div>
+        <div class="ig"><div class="ig-l">現金</div><div class="ig-v">${money(CASH_TWD)}</div><div class="ig-s">¥${CASH_JPY.toLocaleString()}</div></div>
+        <div class="ig"><div class="ig-l">結算匯率</div><div class="ig-v">${RATE}</div><div class="ig-s">帳單反推</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-hdr">行前已付 ${money(pre)}</div>
+    <div class="list">
+      ${PREPAID.map(x=>`<div class="row" style="min-height:46px">
+        <div class="row-body"><div class="row-title" style="font-size:15px">${x.n}</div>${x.jpy?`<div class="row-sub">${x.jpy}</div>`:''}</div>
+        <div style="font-size:15px;font-weight:600">${money(x.v)}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-hdr">旅途刷卡 ${money(trip)}</div>
+    <div class="list">
+      ${ONTRIP.map(x=>`<div class="row" style="min-height:46px">
+        <div class="row-icon" style="background:var(--surface);font-size:11px;font-weight:700;color:var(--text3)">${x.d}</div>
+        <div class="row-body"><div class="row-title" style="font-size:15px">${x.n}</div></div>
+        <div style="font-size:15px;font-weight:600">${money(x.v)}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-hdr">備註</div>
+    <div class="list"><div style="padding:14px 16px;font-size:13px;color:var(--text2);line-height:1.8">
+      • 刷卡金額含國外交易服務費（約1.5%）<br>
+      • 現金 ¥500,000 依帳單反推匯率 0.20514 換算<br>
+      • Suica 儲值共 ¥30,000 已計入刷卡<br>
+      • 帳單「中華航空 e-Ticket NT$345,975」<b>非本次行程</b>，未列入
+    </div></div>
+  </div>`;
+}
+
 // ── Nav ──
 function nav(i){
-  ['p0','p1','p2','p3','p4'].forEach((id,j)=>document.getElementById(id).style.display=j===i?'flex':'none');
+  ['p0','p1','p2','p3','p4','p5'].forEach((id,j)=>document.getElementById(id).style.display=j===i?'flex':'none');
   document.querySelectorAll('.sg').forEach((s,j)=>s.classList.toggle('active',j===i));
   document.querySelectorAll('.tb').forEach((b,j)=>b.classList.toggle('active',j===i));
 }
@@ -624,7 +708,7 @@ function nav(i){
   else if(now<=end){ cd.textContent='D'+(Math.floor((now-start)/864e5)+1); lb.textContent='旅程中'; }
   else { cd.textContent='✓'; lb.textContent='旅程完成'; }
 })();
-renderP0();renderP1();renderP2();renderP3();renderP4();
+renderP0();renderP1();renderP2();renderP3();renderP4();renderP5();
 </script>
 </body>
 </html>
